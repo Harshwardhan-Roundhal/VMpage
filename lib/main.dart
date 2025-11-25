@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:login_page/pages/login_page.dart';
 import 'package:login_page/placeholders/dhuaa.dart';
 import 'package:login_page/placeholders/dhuaa_password.dart';
-
 
 import 'package:login_page/widgets/customfigmabutton.dart';
 
@@ -38,15 +38,14 @@ class SignUpPage extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,   // <-- CENTERED
+              mainAxisAlignment: MainAxisAlignment.center, // <-- CENTERED
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-
                 const SizedBox(height: 20),
 
                 // Top Illustration
                 Image.asset(
-                  "assets/car_image.png",   // <-- Replace with your asset
+                  "assets/car_image.png", // <-- Replace with your asset
                   height: 218,
                   width: 162,
                 ),
@@ -54,23 +53,20 @@ class SignUpPage extends StatelessWidget {
                 const SizedBox(height: 20),
                 const Text(
                   "Sign Up",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w600,
-
-                  ),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
                 ),
 
                 const SizedBox(height: 30),
 
                 // Email / Mobile Input Label
-                
                 const SizedBox(height: 5),
 
                 // // Email Field
                 // CustomTextFormField(hintText: "Enter email"),
-
-                CustomTextFormField(label: "Enter email ID or mobile no.", hintText: "Enter your email or mobile no."),
+                CustomTextFormField(
+                  label: "Enter email ID or mobile no.",
+                  hintText: "Enter your email or mobile no.",
+                ),
 
                 const SizedBox(height: 20),
 
@@ -78,11 +74,13 @@ class SignUpPage extends StatelessWidget {
                 const SizedBox(height: 5),
 
                 // Password Field
-                PasswordTextFormField(label: "Password", hintText: "Set up a password"),
+                PasswordTextFormField(
+                  label: "Password",
+                  hintText: "Set up a password",
+                ),
 
                 const SizedBox(height: 30),
 
-    
                 // Sign Up Button
                 CustomFigmaButton(text: "Sign Up", onPressed: () {}),
 
@@ -92,13 +90,19 @@ class SignUpPage extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text("Already have an account?",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold
-                      ),
+                    const Text(
+                      "Already have an account?",
+                      style: TextStyle(fontWeight: FontWeight.bold),
                     ),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginPage(),
+                          ),
+                        );
+                      },
                       child: const Text(
                         "Login",
                         style: TextStyle(
