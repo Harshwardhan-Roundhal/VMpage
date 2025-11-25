@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # login_page
 
 A new Flutter project.
@@ -14,3 +15,7 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# VMpage
+VM signup/login
+>>>>>>> 769cb92b0a227c6bee31d8c73585e5ac622f7f38
