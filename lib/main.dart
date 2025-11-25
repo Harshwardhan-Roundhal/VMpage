@@ -84,7 +84,7 @@ class SignUpPage extends StatelessWidget {
 
     
                 // Sign Up Button
-                CustomFigmaButton(text: "Submit", onPressed: () {}),
+                CustomFigmaButton(text: "Sign Up", onPressed: () {}),
 
                 const SizedBox(height: 20),
 
@@ -102,7 +102,7 @@ class SignUpPage extends StatelessWidget {
                       child: const Text(
                         "Login",
                         style: TextStyle(
-                          color: Colors.black,
+                          color: Color(0xFF002A4B),
                           fontWeight: FontWeight.bold,
                         ),
                       ),
