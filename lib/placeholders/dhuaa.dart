@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTextFormField extends StatefulWidget {
-  final String label;               // <-- NEW
+  final String label;
   final String hintText;
   final String? svgPath;
   final TextEditingController? controller;
 
   const CustomTextFormField({
     super.key,
-    required this.label,            // <-- NEW
+    required this.label,
     required this.hintText,
     this.svgPath,
     this.controller,
@@ -51,26 +52,28 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // LABEL
         Text(
           widget.label,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Manrope',
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF1E1E1E),
+            color: const Color(0xFF1E1E1E),
           ),
         ),
 
-        const SizedBox(height: 6),
+        SizedBox(height: 6.h),
 
+        // INPUT FIELD
         Container(
-          width: 320,
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          width: 320.w,
+          height: 40.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border.all(color: borderColor),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
           ),
           child: Row(
             children: [
@@ -82,12 +85,12 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
                     isCollapsed: true,
                     border: InputBorder.none,
                     hintText: widget.hintText,
-                    hintStyle: const TextStyle(
+                    hintStyle: TextStyle(
                       fontFamily: 'Manrope',
                       fontWeight: FontWeight.w400,
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       height: 1.4,
-                      color: Color(0xFF757575),
+                      color: const Color(0xFF757575),
                     ),
                   ),
                 ),
@@ -96,8 +99,8 @@ class _CustomTextFormFieldState extends State<CustomTextFormField> {
               if (widget.svgPath != null)
                 SvgPicture.asset(
                   widget.svgPath!,
-                  width: 16,
-                  height: 16,
+                  width: 16.w,
+                  height: 16.h,
                   colorFilter: const ColorFilter.mode(
                     Color(0xFF1E1E1E),
                     BlendMode.srcIn,

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:login_page/pages/login_page.dart';
 import 'package:login_page/placeholders/dhuaa.dart';
 import 'package:login_page/placeholders/dhuaa_password.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:login_page/widgets/customfigmabutton.dart';
-
 void main() {
   runApp(const MyApp());
 }
@@ -12,16 +12,22 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-        fontFamily: "Manrope",
-      ),
-      home: const SignUpPage(),
+    return ScreenUtilInit(
+      designSize: const Size(360, 640), // <-- Same size as your designer
+      minTextAdapt: true,
+      builder: (context, child) {
+        return MaterialApp(
+          title: 'Flutter Demo',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+            fontFamily: "Manrope",
+          ),
+          home: child,
+        );
+      },
+      child: const SignUpPage(),
     );
   }
 }
@@ -36,63 +42,63 @@ class SignUpPage extends StatelessWidget {
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center, // <-- CENTERED
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 20),
+
+                SizedBox(height: 20.h),
 
                 // Top Illustration
                 Image.asset(
-                  "assets/car_image.png", // <-- Replace with your asset
-                  height: 218,
-                  width: 162,
+                  "assets/car_image.png",
+                  height: 218.h,
+                  width: 162.w,
                 ),
 
-                const SizedBox(height: 20),
-                const Text(
+                SizedBox(height: 20.h),
+
+                Text(
                   "Sign Up",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30.h),
 
-                // Email / Mobile Input Label
-                const SizedBox(height: 5),
-
-                // // Email Field
-                // CustomTextFormField(hintText: "Enter email"),
                 CustomTextFormField(
                   label: "Enter email ID or mobile no.",
                   hintText: "Enter your email or mobile no.",
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
 
-                // Password Label
-                const SizedBox(height: 5),
-
-                // Password Field
                 PasswordTextFormField(
                   label: "Password",
                   hintText: "Set up a password",
                 ),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30.h),
 
-                // Sign Up Button
-                CustomFigmaButton(text: "Sign Up", onPressed: () {}),
+                CustomFigmaButton(
+                  text: "Sign Up",
+                  onPressed: () {},
+                ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
 
-                // Already Have Account
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       "Already have an account?",
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14.sp,
+                      ),
                     ),
                     TextButton(
                       onPressed: () {
@@ -103,18 +109,19 @@ class SignUpPage extends StatelessWidget {
                           ),
                         );
                       },
-                      child: const Text(
+                      child: Text(
                         "Login",
                         style: TextStyle(
-                          color: Color(0xFF002A4B),
+                          color: const Color(0xFF002A4B),
                           fontWeight: FontWeight.bold,
+                          fontSize: 14.sp,
                         ),
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
               ],
             ),
           ),

@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class PasswordTextFormField extends StatefulWidget {
-  final String label;                 // <-- NEW
+  final String label;
   final String hintText;
   final TextEditingController? controller;
 
   const PasswordTextFormField({
     super.key,
-    required this.label,              // <-- NEW
+    required this.label,
     required this.hintText,
     this.controller,
   });
@@ -45,7 +46,7 @@ class _PasswordTextFormFieldState extends State<PasswordTextFormField> {
   Widget build(BuildContext context) {
     bool hasText = _controller.text.isNotEmpty;
 
-    // Border logic: black if text, gray if empty
+    // Dynamic border based on text presence
     Color borderColor = hasText
         ? const Color(0xFF1E1E1E)
         : const Color(0xFFB2B2B2);
@@ -53,66 +54,67 @@ class _PasswordTextFormFieldState extends State<PasswordTextFormField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // ---------- Label Text ----------
+        // Label
         Text(
           widget.label,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: 'Manrope',
-            fontSize: 14,
+            fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF1E1E1E),
+            color: const Color(0xFF1E1E1E),
           ),
         ),
 
-        const SizedBox(height: 6),
+        SizedBox(height: 6.h),
 
-        // ---------- Password Text Field ----------
+        // Field container
         Container(
-          width: 320,
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          width: 320.w,
+          height: 40.h,
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border.all(color: borderColor),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(8.r),
           ),
           child: Row(
             children: [
+              // Text input
               Expanded(
                 child: TextFormField(
                   controller: _controller,
                   obscureText: _obscure,
                   focusNode: _focusNode,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
                     fontWeight: FontWeight.w400,
-                    fontSize: 14,
+                    fontSize: 14.sp,
                     height: 1.4,
-                    color: Color(0xFF1E1E1E),
+                    color: const Color(0xFF1E1E1E),
                   ),
                   decoration: InputDecoration(
                     isCollapsed: true,
                     border: InputBorder.none,
                     hintText: widget.hintText,
-                    hintStyle: const TextStyle(
+                    hintStyle: TextStyle(
                       fontFamily: 'Manrope',
                       fontWeight: FontWeight.w400,
-                      fontSize: 14,
+                      fontSize: 14.sp,
                       height: 1.4,
-                      color: Color(0xFF757575),
+                      color: const Color(0xFF757575),
                     ),
                   ),
                 ),
               ),
 
-              // ---------- Eye Toggle ----------
+              // Eye toggle icon
               GestureDetector(
                 onTap: () => setState(() => _obscure = !_obscure),
                 child: Icon(
                   _obscure
                       ? PhosphorIconsLight.eyeSlash
                       : PhosphorIconsLight.eye,
-                  size: 18,
+                  size: 18.w,      // <-- Responsive
                   color: const Color(0xFF1E1E1E),
                 ),
               ),

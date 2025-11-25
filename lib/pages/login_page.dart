@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:login_page/placeholders/dhuaa.dart';
 import 'package:login_page/placeholders/dhuaa_password.dart';
-
 import 'package:login_page/widgets/customfigmabutton.dart';
 
 class LoginPage extends StatelessWidget {
@@ -14,94 +14,95 @@ class LoginPage extends StatelessWidget {
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center, // <-- CENTERED
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                const SizedBox(height: 20),
+
+                SizedBox(height: 20.h),
 
                 // Top Illustration
                 Image.asset(
-                  "assets/car_image.png", // <-- Replace with your asset
-                  height: 218,
-                  width: 162,
+                  "assets/car_image.png",
+                  height: 218.h,
+                  width: 162.w,
                 ),
 
-                const SizedBox(height: 20),
-                const Text(
+                SizedBox(height: 20.h),
+
+                Text(
                   "Welcome Back!",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontSize: 24.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
 
-                const SizedBox(height: 30),
+                SizedBox(height: 30.h),
 
-                // Email / Mobile Input Label
-                const SizedBox(height: 5),
-
-                // // Email Field
-                // CustomTextFormField(hintText: "Enter email"),
                 CustomTextFormField(
                   label: "Email ID or Mobile no.",
                   hintText: "Enter your email or mobile no.",
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
 
-                // Password Label
-                const SizedBox(height: 5),
-
-                // Password Field
                 PasswordTextFormField(
                   label: "Password",
                   hintText: "Enter your password",
                 ),
 
-                const SizedBox(height: 17),
+                SizedBox(height: 17.h),
 
                 TextButton(
                   onPressed: () {},
                   child: Text(
                     "Forgot Password?",
                     style: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF002A4B),
+                      fontSize: 12.sp,
+                      color: const Color(0xFF002A4B),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
 
-                const SizedBox(height: 17),
+                SizedBox(height: 17.h),
 
-                // Sign Up Button
-                CustomFigmaButton(text: "Login", onPressed: () {}),
+                CustomFigmaButton(
+                  text: "Login",
+                  onPressed: () {},
+                ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
 
-                // Already Have Account
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text(
+                    Text(
                       "Don't have an account?",
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14.sp,
+                      ),
                     ),
                     TextButton(
                       onPressed: () {
                         Navigator.pop(context);
                       },
-                      child: const Text(
+                      child: Text(
                         "Signup",
                         style: TextStyle(
-                          color: Color(0xFF002A4B),
+                          color: const Color(0xFF002A4B),
                           fontWeight: FontWeight.bold,
+                          fontSize: 14.sp,
                         ),
                       ),
                     ),
                   ],
                 ),
 
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
               ],
             ),
           ),

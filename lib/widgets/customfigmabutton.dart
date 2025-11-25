@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomFigmaButton extends StatelessWidget {
   final String text;
@@ -19,44 +20,41 @@ class CustomFigmaButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        width: 320,
-        height: 40,
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+        width: 320.w,
+        height: 40.h,
+        padding: EdgeInsets.symmetric(
+          vertical: 10.h,
+          horizontal: 12.w,
+        ),
         decoration: BoxDecoration(
           color: const Color(0xFF002A4B),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.r),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            /// LEFT ICON
             if (leftIcon != null) ...[
-              SizedBox(
-                width: 16,
-                height: 16,
-                child: leftIcon,
-              ),
-              const SizedBox(width: 8),
+              SizedBox(width: 16.w, height: 16.h, child: leftIcon),
+              SizedBox(width: 8.w),
             ],
 
             /// TEXT
             Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: 'Manrope',
                 fontWeight: FontWeight.w600,
-                fontSize: 14,
-                height: 1.4, // Figma line-height 140%
+                fontSize: 14.sp,
+                height: 1.4,
                 color: Colors.white,
               ),
             ),
 
+            /// RIGHT ICON
             if (rightIcon != null) ...[
-              const SizedBox(width: 8),
-              SizedBox(
-                width: 16,
-                height: 16,
-                child: rightIcon,
-              ),
+              SizedBox(width: 8.w),
+              SizedBox(width: 16.w, height: 16.h, child: rightIcon),
             ],
           ],
         ),
